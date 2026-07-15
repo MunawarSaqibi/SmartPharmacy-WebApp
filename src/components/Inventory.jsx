@@ -6,6 +6,7 @@ const STORAGE_KEY = 'sp_medicines_v1'
 export default function Inventory() {
 	const [items, setItems] = useState([])
 	const [edited, setEdited] = useState({})
+	const [query, setQuery] = useState('')
 
 	useEffect(() => {
 		try {
@@ -15,6 +16,14 @@ export default function Inventory() {
 		} catch (e) {
 			setItems(sampleMedicines)
 		}
+
+		function onStorage(e) {
+			if (e.key === STORAGE_KEY) {
+				try { setItems(JSON.parse(e.newValue)) } catch { }
+			}
+		}
+		window.addEventListener('storage', onStorage)
+		return () => window.removeEventListener('storage', onStorage)
 	}, [])
 
 	useEffect(() => {
@@ -53,6 +62,11 @@ export default function Inventory() {
 			<header className="page-header">
 				<h2>Inventory Management</h2>
 			</header>
+
+			<div style={{ marginBottom: 12, display: 'flex', gap: 8, alignItems: 'center' }}>
+				<input placeholder="Search by name or batch..." value={query} onChange={(e) => setQuery(e.target.value)} />
+				<button className="btn" onClick={() => { setQuery('') }}>Clear</button>
+			</div>
 
 			<section className="stats-grid" style={{ marginBottom: 18 }}>
 				<div className="stat-card">
@@ -93,7 +107,7 @@ export default function Inventory() {
 							</tr>
 						</thead>
 						<tbody>
-							{items.map((it) => (
+							{items.filter((it) => it.name.toLowerCase().includes(query.toLowerCase()) || (it.batch||'').toLowerCase().includes(query.toLowerCase())).map((it) => (
 								<tr key={it.id}>
 									<td>{it.name}</td>
 									<td>{it.batch ?? '-'}</td>

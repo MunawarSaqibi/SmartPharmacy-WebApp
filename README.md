@@ -1,38 +1,50 @@
 # SmartPharmacy Web App (Local)
 
-Simple single-page React application scaffold for the Smart Pharmacy inventory monitoring UI.
+Lightweight single-page React UI for managing pharmacy inventory, billing, and reports.
 
-What I added
+Overview
 - Client-side routing with `react-router-dom`.
-- Pages: `Login`, `Dashboard`, `Medicines` (with dynamic `/medicines/:id`), `Inventory`, `Expiry`, `Billing`, `Reports`.
-- `Sidebar` and `Header` layout with responsive CSS.
+- Pages: `Login`, `Dashboard`, `Medicines`, `MedicineDetail`, `Inventory`, `Expiry`, `Billing`, `Reports`.
+- Layout components: `Header`, `Sidebar`, and responsive CSS.
 - Sample data in `src/utils/sampleData.js` for quick testing.
 
-Run locally
-1. Install dependencies:
+Prerequisites
+- Node.js (16+) and npm or an equivalent package manager.
+
+Install
 
 ```bash
 npm install
 ```
 
-2. Start the dev server (Parcel is configured):
+Run (development)
 
 ```bash
 npm start
 ```
 
-3. Open `http://localhost:1234` (Parcel default) and you should see the login page. Navigate to `/dashboard` after login or directly open `/medicines` to view the list.
+This runs Parcel and serves the app at `http://localhost:1234` by default.
+
+Build (production)
+
+```bash
+npm run build
+```
+
+Available scripts
+- `npm start` — start dev server (`parcel index.html`)
+- `npm run build` — build production bundle (`parcel build index.html`)
 
 Notes
-- This is a UI scaffold using static sample data for demonstration. Connect `onLogin` in `src/components/Login.jsx` to your auth backend to enable real authentication.
-- Run `npm install react-router-dom` if your package manager didn't automatically do it.
+- The current project uses static sample data. To enable authentication or persistence, connect the front-end to a backend API (see `src/utils/api.js`).
+- `src/components/Login.jsx` contains the `onLogin` handler you can wire to an auth endpoint or a local mock.
 
 Files of interest
-- `src/App.jsx` — router and route definitions
-- `src/AppLayout.jsx` — sidebar + header + outlet
-- `src/components/*` — pages and layout components
-- `main.css` — global styles used across the app
+- [src/App.jsx](src/App.jsx) — router and route definitions
+- [src/AppLayout.jsx](src/AppLayout.jsx) — layout wrapper (sidebar + header)
+- [src/components](src/components) — pages and UI components
+- [main.css](main.css) — global styles
 
-If you'd like, I can:
-- Wire `onLogin` to a simple local auth mock and persist session to `localStorage`.
-- Implement CRUD for medicines using `localStorage` as a simple backend.
+If you want, I can:
+- Add a local auth mock and persist sessions to `localStorage`.
+- Implement CRUD for medicines using `localStorage` or a small Express backend.

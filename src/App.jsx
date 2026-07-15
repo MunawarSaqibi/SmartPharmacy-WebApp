@@ -12,6 +12,7 @@ import Billing from './components/Billing'
 import Reports from './components/Reports'
 import ErrorBoundary from './components/ErrorBoundary'
 import PrintBill from './components/PrintBill'
+import AddMedicine from './components/AddMedicine'
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/" element={<AppLayout />}>
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="medicines" element={<Medicines />} />
+          <Route path="medicines/add" element={<AddMedicine />} />
           <Route path="medicines/:id" element={<MedicineDetail />} />
           <Route path="inventory" element={<Inventory />} />
           <Route path="expiry" element={<Expiry />} />

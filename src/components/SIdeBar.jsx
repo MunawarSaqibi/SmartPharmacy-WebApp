@@ -13,7 +13,7 @@ import {
 import { NavLink } from 'react-router-dom'
 import { ROUTES, LOGO_URL } from '../utils/Constants'
 
-const Sidebar = () => {
+const Sidebar = ({ collapsed }) => {
   const NavItem = ({ to, icon, children }) => (
     <NavLink to={to} className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>
       {icon}
@@ -22,7 +22,7 @@ const Sidebar = () => {
   )
 
   return (
-    <aside className="sidebar">
+  <aside className={"sidebar" + (collapsed ? ' collapsed' : '')}>
 
       <div className="sidebar-logo">
         <div className="logo-icon">

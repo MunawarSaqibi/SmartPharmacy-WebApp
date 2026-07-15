@@ -1,5 +1,5 @@
 export const medicines = [
-  { id: 'M001', name: 'Paracetamol 500mg', category: 'Tablet', price: 10.0, stock: 120, batch: 'B001', supplier: 'HealthPlus', expiry: '2025-06-25', company: 'PharmaCare', barcode: '8901234500011', minStock: 20 },
+  { id: 'M001', name: 'Paracetamol 500mg', category: 'Tablet', price: 10.0, stock: 120, batch: 'B001', supplier: 'HealthPlus', expiry: '2028-06-25', company: 'PharmaCare', barcode: '8901234500011', minStock: 20 },
   { id: 'M002', name: 'Amoxicillin 250mg', category: 'Capsule', price: 15.0, stock: 45, batch: 'B002', supplier: 'MedSource', expiry: '2024-12-10', company: 'MediHeal', barcode: '8901234500028', minStock: 30 },
   { id: 'M003', name: 'Cetirizine 10mg', category: 'Tablet', price: 8.0, stock: 80, batch: 'B003', supplier: 'HealthPlus', expiry: '2026-02-03', company: 'PharmaCare', barcode: '8901234500035', minStock: 25 },
   { id: 'M004', name: 'Azithromycin 500mg', category: 'Tablet', price: 20.0, stock: 30, batch: 'B004', supplier: 'MediSource', expiry: '2024-07-05', company: 'CareWell', barcode: '8901234500042', minStock: 15 },

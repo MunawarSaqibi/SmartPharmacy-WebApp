@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ROUTES } from '../utils/Constants'
+import { LOGO_URL, ROUTES } from '../utils/Constants'
 import '../../main.css'
 
 const AUTH_USER = { username: 'Admin', password: 'admin123' }
@@ -46,8 +46,7 @@ export default function Login({ onLogin }) {
 			<div className="login-panel">
 				<aside className="brand">
 					<div className="pill">
-						<div className="bottle" />
-						<div className="capsule" />
+						<img src={LOGO_URL} alt="Logo Web site" />
 					</div>
 					<h1>SMART PHARMACY</h1>
 					<p className="subtitle">INVENTORY MONITORING SYSTEM</p>

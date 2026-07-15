@@ -1,10 +1,13 @@
-import React from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ROUTES, STORAGE_KEYS } from '../utils/Constants'
+import { medicines as sampleMedicines } from '../utils/sampleData'
 import '../../main.css'
 
 const StatCard = ({ title, value, icon, note }) => (
 	<div className="stat-card">
 		<div className="stat-top">
-			<div className="stat-icon">{icon}</div>
+			<div className="stat-icon">⚕️</div>
 			<div className="stat-value">{value}</div>
 		</div>
 		<div className="stat-title">{title}</div>
@@ -12,31 +15,57 @@ const StatCard = ({ title, value, icon, note }) => (
 	</div>
 )
 
-const QuickAction = ({ label }) => (
-	<div className="quick-action">
-		<div className="qa-icon">+</div>
-		<div className="qa-label">{label}</div>
-	</div>
-)
+const QuickAction = ({ label, to }) => {
+	const content = (
+		<div className="quick-action">
+			<div className="qa-icon">+</div>
+			<div className="qa-label">{label}</div>
+		</div>
+	)
+
+	if (to) return <Link to={to}>{content}</Link>
+	return content
+}
 
 export default function Dashboard() {
+	const [items, setItems] = useState([])
+
+	useEffect(() => {
+		try {
+			const raw = localStorage.getItem(STORAGE_KEYS.MEDICINES)
+			if (raw) setItems(JSON.parse(raw))
+			else setItems(sampleMedicines)
+		} catch (e) {
+			setItems(sampleMedicines)
+		}
+	}, [])
+
+	const msPerDay = 24 * 60 * 60 * 1000
+
+	const withInfo = useMemo(() => {
+		const today = new Date()
+		return items.map((it) => {
+			const dt = it.expiry ? new Date(it.expiry) : null
+			const daysLeft = dt && !isNaN(dt.getTime()) ? Math.ceil((dt - today) / msPerDay) : null
+			const status = daysLeft == null ? 'Unknown' : daysLeft < 0 ? 'Expired' : daysLeft <= 30 ? 'Near Expiry' : 'Safe'
+			return { ...it, expiryDate: dt, daysLeft, status }
+		})
+	}, [items])
+
+	const lowStock = withInfo.filter((it) => {
+		const min = typeof it.minStock === 'number' && it.minStock >= 0 ? it.minStock : 10
+		return (it.stock || 0) <= min
+	})
+
+	const nearExpiry = withInfo.filter((it) => it.daysLeft != null && it.daysLeft >= 0 && it.daysLeft <= 30)
+
+	const expired = withInfo.filter((it) => it.daysLeft != null && it.daysLeft < 0)
+
 	const stats = [
-		{ title: 'Total Medicines', value: 250 },
-		{ title: 'Low Stock', value: 18 },
-		{ title: 'Expired Medicines', value: 7 },
-		{ title: 'Near Expiry', value: 15, note: '(≤ 30 Days)' }
-	]
-
-	const lowStock = [
-		{ name: 'Paracetamol 500mg', stock: 2, status: 'Low' },
-		{ name: 'Amoxicillin 250mg', stock: 3, status: 'Low' },
-		{ name: 'Ceftrioxone 1gm', stock: 1, status: 'Low' }
-	]
-
-	const nearExpiry = [
-		{ name: 'Azithromycin 500mg', expiry: '25-06-2024', daysLeft: 9 },
-		{ name: 'Doxycycline 100mg', expiry: '30-06-2024', daysLeft: 15 },
-		{ name: 'Ranitidine 150mg', expiry: '05-07-2024', daysLeft: 25 }
+		{ title: 'Total Medicines', value: items.length },
+		{ title: 'Low Stock', value: lowStock.length },
+		{ title: 'Expired Medicines', value: expired.length },
+		{ title: 'Near Expiry', value: nearExpiry.length, note: '(≤ 30 Days)' }
 	]
 
 	return (
@@ -55,10 +84,10 @@ export default function Dashboard() {
 			<section className="quick-nav">
 				<h3>Quick Navigation</h3>
 				<div className="quick-list">
-					<QuickAction label="Add Medicine" />
-					<QuickAction label="Stock Update" />
-					<QuickAction label="Generate Bill" />
-					<QuickAction label="View Reports" />
+					<QuickAction label="Add Medicine" to={`${ROUTES.MEDICINES}/add`} />
+					<QuickAction label="Stock Update" to={ROUTES.INVENTORY} />
+					<QuickAction label="Generate Bill" to={ROUTES.BILLING} />
+					<QuickAction label="View Reports" to={ROUTES.REPORTS} />
 				</div>
 			</section>
 
@@ -71,7 +100,7 @@ export default function Dashboard() {
 						</thead>
 						<tbody>
 							{lowStock.map((r) => (
-								<tr key={r.name}><td>{r.name}</td><td>{r.stock}</td><td>{r.status}</td></tr>
+								<tr key={r.id}><td>{r.name}</td><td>{r.stock}</td><td>{r.status}</td></tr>
 							))}
 						</tbody>
 					</table>
@@ -85,7 +114,7 @@ export default function Dashboard() {
 						</thead>
 						<tbody>
 							{nearExpiry.map((r) => (
-								<tr key={r.name}><td>{r.name}</td><td>{r.expiry}</td><td>{r.daysLeft}</td></tr>
+								<tr key={r.id}><td>{r.name}</td><td>{r.expiryDate ? r.expiryDate.toLocaleDateString() : r.expiry}</td><td>{r.daysLeft}</td></tr>
 							))}
 						</tbody>
 					</table>
