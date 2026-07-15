@@ -4,13 +4,14 @@ import Sidebar from './components/SIdeBar'
 import Header from './components/Header'
 
 const AppLayout = () => {
-    const [collapsed, setCollapsed] = useState(false)
+    const [sidebarOpen, setSidebarOpen] = useState(false)
 
     return (
         <div className="app-root">
-            <Sidebar collapsed={collapsed} />
+            <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+            <div className={"sidebar-backdrop" + (sidebarOpen ? ' visible' : '')} onClick={() => setSidebarOpen(false)} />
             <div className="app-main">
-                <Header collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} />
+                <Header open={sidebarOpen} onToggle={() => setSidebarOpen((open) => !open)} />
                 <main className="app-content">
                     <Outlet />
                 </main>

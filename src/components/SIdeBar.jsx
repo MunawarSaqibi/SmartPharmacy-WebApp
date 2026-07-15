@@ -13,16 +13,16 @@ import {
 import { NavLink } from 'react-router-dom'
 import { ROUTES, LOGO_URL } from '../utils/Constants'
 
-const Sidebar = ({ collapsed }) => {
+const Sidebar = ({ open, onClose }) => {
   const NavItem = ({ to, icon, children }) => (
-    <NavLink to={to} className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>
+    <NavLink to={to} className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')} onClick={() => onClose?.()}>
       {icon}
       <span>{children}</span>
     </NavLink>
   )
 
   return (
-  <aside className={"sidebar" + (collapsed ? ' collapsed' : '')}>
+  <aside className={"sidebar" + (open ? ' visible' : '')}>
 
       <div className="sidebar-logo">
         <div className="logo-icon">
