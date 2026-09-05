@@ -46,7 +46,7 @@ export default function Login({ onLogin }) {
 			<div className="login-panel">
 				<aside className="brand">
 					<div className="pill">
-						<img src={LOGO_URL} alt="Logo Web site" />
+						<img className="login-logo" src={LOGO_URL} alt="Logo Web site" />
 					</div>
 					<h1>SMART PHARMACY</h1>
 					<p className="subtitle">INVENTORY MONITORING SYSTEM</p>
